@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English House | Худжанд</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fc;
+            color: #17213b;
+            line-height: 1.6;
+        }
+
+        header {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #5546ce;
+        }
+
+        nav a {
+            color: #17213b;
+            text-decoration: none;
+            margin-right: 16px;
+        }
+
+        nav a:hover {
+            color: #5546ce;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #3430a3, #8856de);
+            color: white;
+            padding: 80px 7%;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 70px);
+            line-height: 1.1;
+            max-width: 760px;
+            margin: 18px 0;
+        }
+
+        .hero p {
+            max-width: 600px;
+            font-size: 20px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ffffff30;
+            padding: 6px 16px;
+            border-radius: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #ffca58;
+            color: #17213b;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 26px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .button:hover {
+            background: #ffda88;
+        }
+
+        section {
+            padding: 50px 7%;
+        }
+
+        h2 {
+            font-size: 32px;
+            margin-top: 0;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 6px 22px #27345b12;
+        }
+
+        .level {
+            color: #5546ce;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .card button {
+            background: #5546ce;
+            color: white;
+        }
+
+        .card button:hover {
+            background: #4031b5;
+        }
+
+        .form-box {
+            background: white;
+            max-width: 550px;
+            padding: 28px;
+            border-radius: 20px;
+            box-shadow: 0 6px 22px #27345b12;
+        }
+
+        label {
+            display: block;
+            margin-top: 14px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 6px 0 12px;
+            border: 1px solid #cbd1e1;
+            border-radius: 9px;
+            font: inherit;
+        }
+
+        footer {
+            background: #17213b;
+            color: white;
+            padding: 25px 7%;
+            text-align: center;
+        }
+
+        #result {
+            color: #37309c;
+            margin-top: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 50px 6%;
+            }
+
+            section {
+                padding: 32px 6%;
+            }
+
+            nav a {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">English House</div>
+
+        <nav>
+            <a href="#courses">Курсы</a>
+            <a href="#about">О нас</a>
+            <a href="#signup">Запись</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero">
+            <span class="badge">Худжанд · Английский язык</span>
+
+            <h1>Открой для себя английский</h1>
+
+            <p>
+                Изучай английский с нуля, развивай разговорную речь
+                и готовься к новым возможностям.
+            </p>
+
+            <a class="button" href="#signup">Записаться на курс</a>
+        </div>
+
+        <section id="courses">
+            <h2>Наши курсы</h2>
+
+            <div class="cards">
+                <article class="card">
+                    <div class="level">A1 — Beginner</div>
+                    <h3>Английский с нуля</h3>
+                    <p>Алфавит, простые фразы и основы грамматики.</p>
+                    <button class="button" onclick="chooseCourse('A1 — Beginner')">
+                        Выбрать курс
+                    </button>
+                </article>
+
+                <article class="card">
+                    <div class="level">A2 — Elementary</div>
+                    <h3>Базовый английский</h3>
+                    <p>Разговорные навыки и повседневные ситуации.</p>
+                    <button class="button" onclick="chooseCourse('A2 — Elementary')">
+                        Выбрать курс
+                    </button>
+                </article>
+
+                <article class="card">
+                    <div class="level">B1 — Intermediate</div>
+                    <h3>Разговорный английский</h3>
+                    <p>Обсуждение тем, расширение словарного запаса.</p>
+                    <button class="button" onclick="chooseCourse('B1 — Intermediate')">
+                        Выбрать курс
+                    </button>
+                </article>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>О нашем центре</h2>
+
+            <div class="card">
+                <p>📍 Город Худжанд, Таджикистан</p>
+                <p>📚 Занятия для разных уровней</p>
+                <p>💬 Практика разговорного английского</p>
+                <p>👩‍🏫 Обучение в группах</p>
+            </div>
+        </section>
+
+        <section id="signup">
+            <h2>Запись на курс</h2>
+
+            <form class="form-box" id="signupForm">
+                <label for="name">Ваше имя</label>
+                <input id="name" required placeholder="Введите имя">
+
+                <label for="phone">Телефон</label>
+                <input id="phone" type="tel" required
+                       placeholder="+992 ...">
+
+                <label for="course">Выберите курс</label>
+                <select id="course">
+                    <option>A1 — Beginner</option>
+                    <option>A2 — Elementary</option>
+                    <option>B1 — Intermediate</option>
+                </select>
+
+                <button class="button" type="submit">
+                    Подготовить заявку
+                </button>
+
+                <div id="result" hidden>
+                    <p>Скопируйте заявку и отправьте её администратору.</p>
+                    <textarea id="message" rows="5" readonly></textarea>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 English House · Худжанд
+    </footer>
+
+    <script>
+        function chooseCourse(level) {
+            document.getElementById("course").value = level;
+
+            document.getElementById("signup").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+        document.getElementById("signupForm")
+            .addEventListener("submit", function(event) {
+                event.preventDefault();
+
+                let name = document.getElementById("name").value;
+                let phone = document.getElementById("phone").value;
+                let course = document.getElementById("course").value;
+
+                let message = "Заявка на курс английского\n"
+                    + "Имя: " + name + "\n"
+                    + "Телефон: " + phone + "\n"
+                    + "Курс: " + course;
+
+                document.getElementById("message").value = message;
+                document.getElementById("result").hidden = false;
+            });
+    </script>
+
+</body>
+</html>
